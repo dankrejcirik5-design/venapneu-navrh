@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNEUBAZAR VENAPNEU Brno | Prodej a výkup pneu, alu kol a disků</title>
+    <meta name="description" content="Pneubazar Venapneu Brno – prodej a výkup mírně jetých i nových pneumatik, alu kol, plechových disků a příslušenství. Tradice od roku 2000. Kaštanová 477/72, Brno.">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        workshop: {
+                            bg: '#F6F7F9',
+                            surface: '#FFFFFF',
+                            border: '#E2E5E9',
+                            graphite: '#111827',
+                            muted: '#5A616E',
+                            crimson: '#C81E1E',
+                            crimsonDark: '#A51616',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F6F7F9;
+            color: #111827;
+        }
+
+        /* Jemný diagonální vodoznak proti neoprávněnému nasazení */
+        .proposal-watermark {
+            position: fixed;
+            inset: 0;
+            z-index: 45;
+            pointer-events: none;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg width='380' height='220' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='50%25' y='50%25' font-family='Plus Jakarta Sans, sans-serif' font-weight='800' font-size='13' letter-spacing='1.5' fill='%23111827' text-anchor='middle' dominant-baseline='middle' transform='rotate(-22 190 110)'%3ENÁVRH REDESIGNU • VENAPNEU%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        /* Plynulé přepínání záložek */
+        .tab-panel {
+            display: none;
+            animation: panelFadeIn 0.25s ease-out forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Jemný technický dezén pneumatiky pro okraj úvodního banneru */
+        .tread-accent {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                #F1F3F6 0px,
+                #F1F3F6 6px,
+                #E2E5E9 6px,
+                #E2E5E9 12px
+            );
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-workshop-crimson selection:text-white">
+
+    <!-- Ochranný vodoznak -->
+    <div class="proposal-watermark" aria-hidden="true"></div>
+
+    <div>
+        <!-- ===================================================================== -->
+        <!-- 1. TOP UTILITY BAR (ADRESA, OTEVÍRACÍ DOBA, TELEFON, E-MAIL)          -->
+        <!-- ===================================================================== -->
+        <div class="bg-workshop-graphite text-slate-300 text-xs border-b border-black/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5 text-white font-medium">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-workshop-crimson shrink-0"></i>
+                        <span>Kaštanová 477/72, Brno-Brněnské Ivanovice <span class="text-slate-400">(naproti Makru)</span></span>
+                    </span>
+                    <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300 border-l border-white/15 pl-5">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-workshop-crimson shrink-0"></i>
+                        <span>Po–Pá: <strong class="text-white font-semibold">8:30 – 16:30</strong></span>
+                    </span>
+                </div>
+                <div class="flex items-center gap-x-5">
+                    <a href="tel:+420602512113" class="inline-flex items-center gap-1.5 text-white font-mono font-semibold hover:text-red-400 transition-colors">
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-workshop-crimson shrink-0"></i>
+                        <span>+420 602 512 113</span>
+                    </a>
+                    <a href="mailto:info@venapneu.cz" class="hidden sm:inline-flex items-center gap-1.5 text-slate-300 hover:text-white border-l border-white/15 pl-5 transition-colors">
+                        <i data-lucide="mail" class="w-3.5 h-3.5 text-workshop-crimson shrink-0"></i>
+                        <span>info@venapneu.cz</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- 2. HEADER & HLAVNÍ NAVIGACE (LOGO + 5 ZÁLOŽEK)                        -->
+        <!-- ===================================================================== -->
+        <header class="sticky top-0 z-40 bg-workshop-surface/95 backdrop-blur-sm border-b border-workshop-border shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    
+                    <!-- Čisté firemní logo -->
+                    <button type="button" onclick="switchTab('uvod')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+                        <div class="w-10 h-10 rounded-lg bg-workshop-graphite flex items-center justify-center border-b-4 border-workshop-crimson shrink-0">
+                            <i data-lucide="disc" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-workshop-graphite leading-none">
+                                PNEUBAZAR <span class="text-workshop-crimson">VENAPNEU</span>
+                            </div>
+                            <div class="text-xs font-medium text-workshop-muted mt-1">
+                                Prodej a výkup pneu • Brno od roku 2000
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Desktop 5 vodorovných záložek -->
+                    <nav class="hidden md:flex items-center h-full space-x-1" aria-label="Hlavní navigace">
+                        <button type="button" data-tab="uvod" onclick="switchTab('uvod')" class="tab-btn active relative h-full px-4 inline-flex items-center text-sm font-bold text-workshop-crimson border-b-2 border-workshop-crimson transition-colors">
+                            Úvod
+                        </button>
+                        <button type="button" data-tab="akcni-nabidka" onclick="switchTab('akcni-nabidka')" class="tab-btn relative h-full px-4 inline-flex items-center text-sm font-semibold text-workshop-muted hover:text-workshop-graphite border-b-2 border-transparent transition-colors">
+                            Akční nabídka
+                        </button>
+                        <button type="button" data-tab="produkty" onclick="switchTab('produkty')" class="tab-btn relative h-full px-4 inline-flex items-center text-sm font-semibold text-workshop-muted hover:text-workshop-graphite border-b-2 border-transparent transition-colors">
+                            Produkty
+                        </button>
+                        <button type="button" data-tab="sluzby" onclick="switchTab('sluzby')" class="tab-btn relative h-full px-4 inline-flex items-center text-sm font-semibold text-workshop-muted hover:text-workshop-graphite border-b-2 border-transparent transition-colors">
+                            Služby
+                        </button>
+                        <button type="button" data-tab="kontakt" onclick="switchTab('kontakt')" class="tab-btn relative h-full px-4 inline-flex items-center text-sm font-semibold text-workshop-muted hover:text-workshop-graphite border-b-2 border-transparent transition-colors">
+                            Kontakt
+                        </button>
+                    </nav>
+
+                    <!-- Mobilní hamburger tlačítko -->
+                    <div class="md:hidden">
+                        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Otevřít navigaci" class="p-2.5 rounded-lg border border-workshop-border bg-workshop-bg text-workshop-graphite hover:border-workshop-crimson transition-colors">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobilní menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-workshop-surface border-t border-workshop-border px-4 py-3 space-y-1 shadow-lg">
+                <button type="button" data-tab="uvod" onclick="switchTab('uvod')" class="tab-btn-mobile active w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-bold bg-red-50 text-workshop-crimson">
+                    Úvod
+                </button>
+                <button type="button" data-tab="akcni-nabidka" onclick="switchTab('akcni-nabidka')" class="tab-btn-mobile w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold text-workshop-muted hover:bg-workshop-bg">
+                    Akční nabídka
+                </button>
+                <button type="button" data-tab="produkty" onclick="switchTab('produkty')" class="tab-btn-mobile w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold text-workshop-muted hover:bg-workshop-bg">
+                    Produkty
+                </button>
+                <button type="button" data-tab="sluzby" onclick="switchTab('sluzby')" class="tab-btn-mobile w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold text-workshop-muted hover:bg-workshop-bg">
+                    Služby
+                </button>
+                <button type="button" data-tab="kontakt" onclick="switchTab('kontakt')" class="tab-btn-mobile w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold text-workshop-muted hover:bg-workshop-bg">
+                    Kontakt
+                </button>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- HLAVNÍ OBSAH JEDNOTLIVÝCH ZÁLOŽEK                                     -->
+        <!-- ===================================================================== -->
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+            <!-- ================================================================= -->
+            <!-- ZÁLOŽKA 1: ÚVOD                                                   -->
+            <!-- ================================================================= -->
+            <section id="tab-uvod" class="tab-panel active space-y-6">
+                
+                <!-- Čistý, důvěryhodný dvoudílný úvodní banner -->
+                <div class="bg-workshop-surface border border-workshop-border rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                    <!-- Horní červená linka -->
+                    <div class="h-1.5 bg-workshop-crimson w-full"></div>
+
+                    <div class="grid lg:grid-cols-12">
+                        <!-- Levá hlavní část: Nadpis, text a CTA -->
+                        <div class="lg:col-span-8 p-7 sm:p-10 space-y-5">
+                            <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-workshop-crimson bg-red-50 border border-red-200/70 px-3 py-1 rounded">
+                                <span>Brno-Brněnské Ivanovice • Kaštanová 477/72</span>
+                            </div>
+
+                            <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-workshop-graphite tracking-tight leading-tight">
+                                Prodej a výkup mírně jetých i nových pneumatik v Brně
+                            </h1>
+
+                            <p class="text-workshop-muted text-base leading-relaxed">
+                                Nabízíme prodej a výkup mírně jetých pneu a nových pneumatik předních světových značek pro osobní, dodávková i off-road vozidla a motocykly. Dále plechové disky, litá kola, příslušenství, opravy a lakování alu kol.
+                            </p>
+
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="switchTab('produkty')" class="inline-flex items-center gap-2 bg-workshop-crimson hover:bg-workshop-crimsonDark text-white font-semibold text-sm px-5 py-3 rounded-lg transition-colors">
+                                    <span>Zobrazit sortiment</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <a href="tel:+420602512113" class="inline-flex items-center gap-2 bg-workshop-bg hover:bg-slate-200/70 text-workshop-graphite border border-workshop-border font-mono font-semibold text-sm px-5 py-3 rounded-lg transition-colors">
+                                    <i data-lucide="phone" class="w-4 h-4 text-workshop-crimson"></i>
+                                    <span>+420 602 512 113</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Pravá technická část banneru: Rychlý přehled provozovny -->
+                        <div class="lg:col-span-4 bg-workshop-bg/70 border-t lg:border-t-0 lg:border-l border-workshop-border p-7 sm:p-8 flex flex-col justify-between relative">
+                            <div class="space-y-4">
+                                <div class="text-xs font-mono font-bold uppercase tracking-wider text-workshop-muted border-b border-workshop-border pb-2.5">
+                                    Provozní informace
+                                </div>
+
+                                <div class="space-y-3.5 text-sm">
+                                    <div>
+                                        <div class="text-xs text-workshop-muted">Otevírací doba</div>
+                                        <div class="font-mono font-bold text-workshop-graphite text-base mt-0.5">Po–Pá: 8:30 – 16:30</div>
+                                        <div class="text-xs text-workshop-muted">So–Ne: Zavřeno</div>
+                                    </div>
+
+                                    <div>
+                                        <div class="text-xs text-workshop-muted">Adresa provozovny</div>
+                                        <div class="font-semibold text-workshop-graphite mt-0.5">Kaštanová 477/72</div>
+                                        <div class="text-xs text-workshop-crimson font-medium">Naproti velkoobchodu Makro</div>
+                                    </div>
+
+                                    <div>
+                                        <div class="text-xs text-workshop-muted">E-mailový kontakt</div>
+                                        <a href="mailto:venapneu@seznam.cz" class="font-medium text-workshop-graphite hover:text-workshop-crimson underline decoration-workshop-border underline-offset-4 mt-0.5 inline-block">
+                                            venapneu@seznam.cz
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dekorativní technický pruh dezénu -->
+                            <div class="h-3 w-full tread-accent rounded mt-6 border border-workshop-border/60" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Čistý 3-sloupcový faktický pruh (tabulkový styl bez přebujelých karet) -->
+                <div class="bg-workshop-surface border border-workshop-border rounded-xl grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-workshop-border">
+                    <div class="p-6">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <i data-lucide="calendar-check" class="w-4 h-4 text-workshop-crimson shrink-0"></i>
+                            <h2 class="font-display font-bold text-base text-workshop-graphite">Tradice od roku 2000</h2>
+                        </div>
+                        <p class="text-sm text-workshop-muted leading-relaxed">
+                            Více než 25 let zkušeností na trhu v Brně. Stálá provozovna a osobní přístup při výběru i výkupu.
+                        </p>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-workshop-crimson shrink-0"></i>
+                            <h2 class="font-display font-bold text-base text-workshop-graphite">Zahraniční know-how</h2>
+                        </div>
+                        <p class="text-sm text-workshop-muted leading-relaxed">
+                            Zkušenosti a dodavatelé z Rakouska, Německa a Švýcarska zaručují prověřenou kvalitu nabízeného zboží.
+                        </p>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-workshop-crimson shrink-0"></i>
+                            <h2 class="font-display font-bold text-base text-workshop-graphite">Kompletní sortiment</h2>
+                        </div>
+                        <p class="text-sm text-workshop-muted leading-relaxed">
+                            Osobní, dodávkové, off-road i moto pneu, plechové disky, litá kola a příslušenství na jednom místě.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Přehled nabízených značek v ostrých typografických odznacích -->
+                <div class="bg-workshop-surface border border-workshop-border rounded-xl p-6 sm:p-7 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-workshop-border pb-3">
+                        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-workshop-graphite">
+                            Zastoupené značky pneumatik a alu disků
+                        </h3>
+                        <button type="button" onclick="switchTab('produkty')" class="text-xs font-semibold text-workshop-crimson hover:underline self-start sm:self-auto">
+                            Podrobné rozdělení sortimentu →
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">GOODYEAR</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">PIRELLI</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">DUNLOP</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">FULDA</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">SAVA</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">KINGSTAR</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">NOKIAN TYRES</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">MATADOR</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">KLEBER</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">MICHELIN</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">HANKOOK</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">BRIDGESTONE</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">METZELER</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">FEDERAL</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">SILVERSTONE</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">ALESSIO</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">RONAL</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">CMS</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">RIAL</span>
+                        <span class="px-3 py-1.5 bg-workshop-bg border border-workshop-border rounded text-xs font-mono font-semibold text-workshop-graphite">ENZO</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- ZÁLOŽKA 2: AKČNÍ NABÍDKA                                          -->
+            <!-- ================================================================= -->
+            <section id="tab-akcni-nabidka" class="tab-panel space-y-6">
+                
+                <div class="bg-workshop-surface border border-workshop-border rounded-xl p-7 sm:p-10 space-y-6">
+                    <div class="border-b border-workshop-border pb-4">
+                        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-workshop-crimson mb-1">
+                            Aktuální stav skladu
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-workshop-graphite">
+                            Aktuální skladové a akční položky
+                        </h2>
+                    </div>
+
+                    <div class="bg-workshop-bg border-l-4 border-workshop-crimson rounded-r-lg p-5 sm:p-6 space-y-3">
+                        <p class="text-workshop-graphite font-medium text-base leading-relaxed">
+                            Aktuální skladové akční sady pneumatik a disků se průběžně mění podle výkupu a dodávek. Pro ověření dostupnosti konkrétních rozměrů doporučujeme zavolat na <a href="tel:+420602512113" class="font-mono font-bold text-workshop-crimson hover:underline">+420 602 512 113</a> nebo se zastavit osobně na naší provozovně na adrese <strong class="text-workshop-graphite">Kaštanová 477/72 (naproti Makru)</strong>.
+                        </p>
+                        <p class="text-sm text-workshop-muted">
+                            Otevírací doba provozovny: <strong class="text-workshop-graphite">Po–Pá 8:30 – 16:30</strong> • Brno-Brněnské Ivanovice.
+                        </p>
+                    </div>
+
+                    <!-- Přímé kontakty -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="tel:+420602512113" class="inline-flex items-center gap-2 bg-workshop-crimson hover:bg-workshop-crimsonDark text-white font-semibold text-sm px-5 py-3 rounded-lg transition-colors">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>Ověřit dostupnost: <span class="font-mono">+420 602 512 113</span></span>
+                        </a>
+                        <a href="mailto:venapneu@seznam.cz" class="inline-flex items-center gap-2 bg-workshop-surface hover:bg-workshop-bg text-workshop-graphite border border-workshop-border font-medium text-sm px-4 py-3 rounded-lg transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4 text-workshop-crimson"></i>
+                            <span>venapneu@seznam.cz</span>
+                        </a>
+                        <a href="mailto:info@venapneu.cz" class="inline-flex items-center gap-2 bg-workshop-surface hover:bg-workshop-bg text-workshop-graphite border border-workshop-border font-medium text-sm px-4 py-3 rounded-lg transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4 text-workshop-crimson"></i>
+                            <span>info@venapneu.cz</span>
+                        </a>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- ZÁLOŽKA 4: SLUŽBY (ČÍSLOVANÝ STRUKTUROVANÝ SEZNAM)                -->
+            <!-- ================================================================= -->
+            <section id="tab-sluzby" class="tab-panel space-y-6">
+                
+                <div class="bg-workshop-surface border border-workshop-border rounded-xl overflow-hidden">
+                    <div class="p-6 sm:p-8 border-b border-workshop-border">
+                        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-workshop-crimson mb-1">
+                            Nabídka činností
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-workshop-graphite">
+                            Služby pneubazaru VENAPNEU
+                        </h2>
+                        <p class="text-sm text-workshop-muted mt-1.5">
+                            Kompletní servis prodeje, výkupu a renovace disků v Brně na Kaštanové ulici.
+                        </p>
+                    </div>
+
+                    <ol class="divide-y divide-workshop-border">
+                        <li class="p-6 sm:px-8 flex items-start gap-5 hover:bg-workshop-bg/40 transition-colors">
+                            <span class="font-mono font-bold text-sm text-workshop-crimson bg-red-50 border border-red-200/80 px-2.5 py-1 rounded shrink-0 mt-0.5">
+                                01
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-workshop-graphite">
+                                    Prodej a výkup mírně jetých pneumatik (osobní, dodávkové, off-road, moto)
+                                </h3>
+                                <p class="text-sm text-workshop-muted mt-1">
+                                    Výběr prověřených mírně jetých pneumatik i přímý výkup zachovalých pneu na naší provozovně.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="p-6 sm:px-8 flex items-start gap-5 hover:bg-workshop-bg/40 transition-colors">
+                            <span class="font-mono font-bold text-sm text-workshop-crimson bg-red-50 border border-red-200/80 px-2.5 py-1 rounded shrink-0 mt-0.5">
+                                02
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-workshop-graphite">
+                                    Prodej nových pneumatik předních světových značek
+                                </h3>
+                                <p class="text-sm text-workshop-muted mt-1">
+                                    Dodávky nových letních, zimních i celoročních pneumatik renomovaných výrobců pro osobní, užitkové i motocyklové stroje.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="p-6 sm:px-8 flex items-start gap-5 hover:bg-workshop-bg/40 transition-colors">
+                            <span class="font-mono font-bold text-sm text-workshop-crimson bg-red-50 border border-red-200/80 px-2.5 py-1 rounded shrink-0 mt-0.5">
+                                03
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-workshop-graphite">
+                                    Prodej jetých i nových plechových disků, litých kol a příslušenství
+                                </h3>
+                                <p class="text-sm text-workshop-muted mt-1">
+                                    Ocelové i hliníkové disky včetně šroubů, matic, středicích kroužků a dalšího montážního příslušenství.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="p-6 sm:px-8 flex items-start gap-5 hover:bg-workshop-bg/40 transition-colors">
+                            <span class="font-mono font-bold text-sm text-workshop-crimson bg-red-50 border border-red-200/80 px-2.5 py-1 rounded shrink-0 mt-0.5">
+                                04
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-workshop-graphite">
+                                    Opravy a profesionální lakování litých kol (alu disků)
+                                </h3>
+                                <p class="text-sm text-workshop-muted mt-1">
+                                    Odborné opravy poškozených hliníkových disků a jejich kvalitní povrchová úprava lakováním.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="p-6 sm:px-8 flex items-start gap-5 hover:bg-workshop-bg/40 transition-colors">
+                            <span class="font-mono font-bold text-sm text-workshop-crimson bg-red-50 border border-red-200/80 px-2.5 py-1 rounded shrink-0 mt-0.5">
+                                05
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-workshop-graphite">
+                                    Odborné poradenství při výběru pneu a disků
+                                </h3>
+                                <p class="text-sm text-workshop-muted mt-1">
+                                    Pomoc se správnou volbou rozměrů, indexů nosnosti a rychlosti i rozteče disků na základě praxe od roku 2000.
+                                </p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- ZÁLOŽKA 5: KONTAKT (DVOUSLOUPCOVÝ LIST + GOOGLE MAPS IFRAME)      -->
+            <!-- ================================================================= -->
+            <section id="tab-kontakt" class="tab-panel space-y-6">
+                
+                <div class="bg-workshop-surface border border-workshop-border rounded-xl overflow-hidden">
+                    <div class="p-6 sm:p-8 border-b border-workshop-border">
+                        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-workshop-crimson mb-1">
+                            Kde nás najdete
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-workshop-graphite">
+                            Kontakt & Provozovna Brno
+                        </h2>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12">
+                        <!-- Levý sloupec: Firemní údaje a otevírací doba -->
+                        <div class="lg:col-span-6 p-6 sm:p-8 space-y-6 border-b lg:border-b-0 lg:border-r border-workshop-border">
+                            
+                            <div>
+                                <div class="text-xs font-mono uppercase tracking-wider text-workshop-muted">Obchodní firma</div>
+                                <div class="font-display font-extrabold text-xl text-workshop-graphite mt-1">
+                                    PNEUBAZAR – VENAPNEU
+                                </div>
+                                <div class="font-semibold text-workshop-crimson text-base">
+                                    Václav Prát
+                                </div>
+                            </div>
+
+                            <!-- Přehledná tabulka kontaktních a fakturačních údajů -->
+                            <dl class="divide-y divide-workshop-border border-y border-workshop-border text-sm">
+                                <div class="py-3 grid grid-cols-3 gap-2">
+                                    <dt class="text-workshop-muted font-medium">Adresa</dt>
+                                    <dd class="col-span-2 text-workshop-graphite font-semibold">
+                                        Kaštanová 477/72 <span class="text-workshop-crimson font-normal">(naproti Makru)</span><br>
+                                        620 00 Brno-Brněnské Ivanovice
+                                    </dd>
+                                </div>
+                                <div class="py-3 grid grid-cols-3 gap-2">
+                                    <dt class="text-workshop-muted font-medium">Telefon</dt>
+                                    <dd class="col-span-2">
+                                        <a href="tel:+420602512113" class="font-mono font-bold text-workshop-graphite hover:text-workshop-crimson">
+                                            +420 602 512 113
+                                        </a>
+                                    </dd>
+                                </div>
+                                <div class="py-3 grid grid-cols-3 gap-2">
+                                    <dt class="text-workshop-muted font-medium">Fax</dt>
+                                    <dd class="col-span-2 font-mono text-workshop-graphite">
+                                        +420 608 312 114
+                                    </dd>
+                                </div>
+                                <div class="py-3 grid grid-cols-3 gap-2">
+                                    <dt class="text-workshop-muted font-medium">E-mail</dt>
+                                    <dd class="col-span-2 space-y-1">
+                                        <div>
+                                            <a href="mailto:venapneu@seznam.cz" class="text-workshop-graphite hover:text-workshop-crimson font-medium underline decoration-workshop-border underline-offset-4">
+                                                venapneu@seznam.cz
+                                            </a>
+                                        </div>
+                                        <div>
+                                            <a href="mailto:info@venapneu.cz" class="text-workshop-graphite hover:text-workshop-crimson font-medium underline decoration-workshop-border underline-offset-4">
+                                                info@venapneu.cz
+                                            </a>
+                                        </div>
+                                    </dd>
+                                </div>
+                                <div class="py-3 grid grid-cols-3 gap-2">
+                                    <dt class="text-workshop-muted font-medium">IČO / DIČ</dt>
+                                    <dd class="col-span-2 font-mono text-workshop-graphite">
+                                        IČO: <strong class="font-semibold">68632983</strong> &nbsp;•&nbsp; DIČ: <strong class="font-semibold">CZ7407043842</strong>
+                                    </dd>
+                                </div>
+                            </dl>
+
+                            <!-- Strukturovaná tabulka otevírací doby -->
+                            <div>
+                                <div class="text-xs font-mono font-bold uppercase tracking-wider text-workshop-graphite mb-2.5">
+                                    Otevírací doba
+                                </div>
+                                <div class="border border-workshop-border rounded-lg overflow-hidden text-sm">
+                                    <div class="flex items-center justify-between px-4 py-2.5 bg-workshop-bg border-b border-workshop-border">
+                                        <span class="font-semibold text-workshop-graphite">Pondělí – Pátek</span>
+                                        <span class="font-mono font-bold text-workshop-graphite">8:30 – 16:30</span>
+                                    </div>
+                                    <div class="flex items-center justify-between px-4 py-2.5 bg-workshop-surface">
+                                        <span class="text-workshop-muted">Sobota – Neděle</span>
+                                        <span class="font-mono text-workshop-muted">Zavřeno</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Pravý sloupec: Mapa Google (Kaštanová 477/72, Brno-Brněnské Ivanovice) -->
+                        <div class="lg:col-span-6 flex flex-col bg-workshop-bg">
+                            <div class="relative w-full h-80 sm:h-96 lg:h-full min-h-[380px]">
+                                <iframe
+                                    title="Mapa provozovny PNEUBAZAR VENAPNEU – Kaštanová 477/72, Brno"
+                                    class="w-full h-full border-0"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    src="https://maps.google.com/maps?q=Ka%C5%A1tanov%C3%A1%20477%2F72%2C%20620%2000%20Brno-Brn%C4%9Bnsk%C3%A9%20Ivanovice&t=m&z=16&output=embed&iwloc=near">
+                                </iframe>
+                            </div>
+                            <div class="px-5 py-3 bg-workshop-surface border-t border-workshop-border flex items-center justify-between text-xs">
+                                <span class="text-workshop-muted">GPS poloha: Kaštanová 477/72, Brno</span>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Ka%C5%A1tanov%C3%A1+477%2F72%2C+620+00+Brno" target="_blank" rel="noopener noreferrer" class="font-semibold text-workshop-crimson hover:underline inline-flex items-center gap-1">
+                                    <span>Otevřít navigaci</span>
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MINIMALISTICKÁ PATIČKA WEBU                                           -->
+    <!-- ===================================================================== -->
+    <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-workshop-border text-xs text-workshop-muted flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div>
+            © 2000–2026 PNEUBAZAR VENAPNEU • Všechna práva vyhrazena
+        </div>
+        <div>
+            Kaštanová 477/72, Brno-Brněnské Ivanovice • Tel.: +420 602 512 113
+        </div>
+    </footer>
+
+    <script>
+        // Inicializace ikon
+        lucide.createIcons();
+
+        // Přepínání 5 záložek
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            const target = document.getElementById('tab-' + tabId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Desktop navigace
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabId;
+                if (isTarget) {
+                    btn.classList.add('active', 'font-bold', 'text-workshop-crimson', 'border-workshop-crimson');
+                    btn.classList.remove('font-semibold', 'text-workshop-muted', 'border-transparent');
+                } else {
+                    btn.classList.remove('active', 'font-bold', 'text-workshop-crimson', 'border-workshop-crimson');
+                    btn.classList.add('font-semibold', 'text-workshop-muted', 'border-transparent');
+                }
+            });
+
+            // Mobilní navigace
+            document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabId;
+                if (isTarget) {
+                    btn.classList.add('active', 'font-bold', 'bg-red-50', 'text-workshop-crimson');
+                    btn.classList.remove('font-semibold', 'text-workshop-muted');
+                } else {
+                    btn.classList.remove('active', 'font-bold', 'bg-red-50', 'text-workshop-crimson');
+                    btn.classList.add('font-semibold', 'text-workshop-muted');
+                }
+            });
+
+            // Zavřít mobilní menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Tichá ochrana proti zkopírování kódu náhledu
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            const key = e.key.toLowerCase();
+            if (
+                e.key === 'F12' ||
+                (e.ctrlKey && (key === 'u' || key === 's')) ||
+                (e.metaKey && (key === 'u' || key === 's')) ||
+                (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+                (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c'))
+            ) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
